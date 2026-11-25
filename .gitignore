@@ -1,0 +1,32 @@
+# Gradle and Android build output
+.gradle/
+**/build/
+.externalNativeBuild/
+.cxx/
+
+# Generated APKs and delivery previews
+/livraison/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local Android SDK and IDE settings
+local.properties
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Local signing credentials
+*.jks
+*.keystore
+key.properties
+keystore.properties
+signing.properties
+
+# Diagnostic files and OS metadata
+*.log
+*.hprof
+.DS_Store
+Thumbs.db
