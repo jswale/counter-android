@@ -1,0 +1,9 @@
+<!-- The quantity is displayed in its own TextView above the unit. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
+    <string name="widget_open">Ouvrir</string>
+    <string name="widget_missing">Indisponible</string>
+    <string name="unit_seconds">sec</string>
+    <string name="unit_minutes">min</string>
+    <plurals name="unit_hours"><item quantity="one">heure</item><item quantity="other">heures</item></plurals>
+    <plurals name="unit_days"><item quantity="one">jour</item><item quantity="other">jours</item></plurals>
+</resources>

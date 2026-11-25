@@ -1,0 +1,8 @@
+<resources>
+    <string name="widget_open">Open app</string>
+    <string name="widget_missing">Unavailable</string>
+    <string name="unit_seconds">sec</string>
+    <string name="unit_minutes">min</string>
+    <plurals name="unit_hours"><item quantity="one">hour</item><item quantity="other">hours</item></plurals>
+    <plurals name="unit_days"><item quantity="one">day</item><item quantity="other">days</item></plurals>
+</resources>

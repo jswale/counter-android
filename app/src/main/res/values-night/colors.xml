@@ -1,0 +1,10 @@
+<resources>
+    <color name="app_background">#101713</color>
+    <color name="card_background">#1C2720</color>
+    <color name="text_primary">#F0F5ED</color>
+    <color name="text_secondary">#A5B3A8</color>
+    <color name="accent">#B9F681</color>
+    <color name="danger">#FFA5A5</color>
+    <color name="danger_button">#B32635</color>
+    <color name="widget_border">#B9F681</color>
+</resources>
