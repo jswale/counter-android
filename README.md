@@ -27,7 +27,7 @@ Le thème de l’application suit automatiquement le réglage clair/sombre du t�
 
 **[Télécharger l’APK (dernière version)](https://github.com/jswale/counter-android/releases/latest/download/Instants.apk)** — Android 8.0 ou plus. Android peut demander d’autoriser l’installation d’applications depuis votre navigateur.
 
-Instants ne se connecte pas à Internet et ne signale donc pas les nouvelles versions. Pour être prévenu, installez [Obtainium](https://github.com/ImranR98/Obtainium), puis ajoutez-y l’adresse `https://github.com/jswale/counter-android` : il surveille les versions publiées et propose leur installation. Les mises à jour conservent vos compteurs.
+Instants ne se connecte pas à Internet et ne signale donc pas les nouvelles versions. Pour être prévenu, installez [Obtainium](https://github.com/ImranR98/Obtainium), puis ajoutez-y l’adresse `https://github.com/jswale/counter-android` : il surveille les versions publiées et propose leur installation. À partir de la version 1.2, les mises à jour conservent vos compteurs. Depuis une version antérieure, il faut d’abord désinstaller Instants, ce qui efface les compteurs : la clé de signature a changé.
 
 ## Captures d’écran
 
@@ -56,7 +56,21 @@ Ouvrez ce dossier dans Android Studio, configurez le SDK Android 36 et utilisez 
 .\gradlew.bat assembleDebug lintDebug
 ```
 
-APK : `app/build/outputs/apk/debug/app-debug.apk`. Il est signé avec la clé de développement ; une publication nécessite une signature de production.
+APK : `app/build/outputs/apk/debug/app-debug.apk`. Il est signé avec la clé de développement.
+
+Pour un APK de publication, créez `keystore.properties` à la racine (exclu de Git) :
+
+```properties
+storeFile=C:/Users/vous/.android/instants-release.jks
+storePassword=…
+keyAlias=instants
+```
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+APK : `app/build/outputs/apk/release/app-release.apk`. Conservez une sauvegarde de la clé et de son mot de passe : sans eux, aucune mise à jour ne pourra s’installer par-dessus une version existante.
 
 ## Vérifications sur émulateur
 

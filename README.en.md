@@ -27,7 +27,7 @@ The app theme automatically follows the phone's light/dark setting, including in
 
 **[Download the APK (latest version)](https://github.com/jswale/counter-android/releases/latest/download/Instants.apk)** — Android 8.0 or later. Android may ask you to allow app installs from your browser.
 
-Instants does not connect to the internet, so it cannot tell you about new versions. To be notified, install [Obtainium](https://github.com/ImranR98/Obtainium) and add the address `https://github.com/jswale/counter-android`: it watches published versions and offers to install them. Updates keep your counters.
+Instants does not connect to the internet, so it cannot tell you about new versions. To be notified, install [Obtainium](https://github.com/ImranR98/Obtainium) and add the address `https://github.com/jswale/counter-android`: it watches published versions and offers to install them. From version 1.2 onwards, updates keep your counters. From an earlier version, you must uninstall Instants first, which deletes your counters, because the signing key has changed.
 
 ## Screenshots
 
@@ -56,7 +56,21 @@ Open this folder in Android Studio, set up Android SDK 36 and use **Java 17 or 2
 .\gradlew.bat assembleDebug lintDebug
 ```
 
-APK: `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the development key; publishing requires a production signature.
+APK: `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the development key.
+
+For a release APK, create `keystore.properties` at the project root (excluded from Git):
+
+```properties
+storeFile=C:/Users/you/.android/instants-release.jks
+storePassword=…
+keyAlias=instants
+```
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+APK: `app/build/outputs/apk/release/app-release.apk`. Keep a backup of the key and its password: without them, no update can be installed over an existing version.
 
 ## Emulator checks
 
