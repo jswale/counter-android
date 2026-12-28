@@ -1,11 +1,10 @@
-<img src="design/logo-instants-v1.png" alt="Icône d’Instants" width="128">
+<img src="design/logo-instants-v2.png" alt="Icône d’Instants" width="128">
 
 # Instants — compteurs Android
 
 **Français** · [English](README.en.md)
 
 [![Version](https://img.shields.io/github/v/release/jswale/counter-android?label=version)](https://github.com/jswale/counter-android/releases/latest)
-[![Téléchargements](https://img.shields.io/github/downloads/jswale/counter-android/total?label=t%C3%A9l%C3%A9chargements)](https://github.com/jswale/counter-android/releases)
 [![Dernier commit](https://img.shields.io/github/last-commit/jswale/counter-android?label=dernier%20commit)](https://github.com/jswale/counter-android/commits/main)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
