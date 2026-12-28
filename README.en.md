@@ -27,6 +27,8 @@ The app theme automatically follows the phone's light/dark setting, including in
 
 **[Download the APK (latest version)](https://github.com/jswale/counter-android/releases/latest/download/Instants.apk)** — Android 8.0 or later. Android may ask you to allow app installs from your browser.
 
+Instants does not connect to the internet, so it cannot tell you about new versions. To be notified, install [Obtainium](https://github.com/ImranR98/Obtainium) and add the address `https://github.com/jswale/counter-android`: it watches published versions and offers to install them. Updates keep your counters.
+
 ## Screenshots
 
 <p align="center">

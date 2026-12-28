@@ -27,6 +27,8 @@ Le thème de l’application suit automatiquement le réglage clair/sombre du t�
 
 **[Télécharger l’APK (dernière version)](https://github.com/jswale/counter-android/releases/latest/download/Instants.apk)** — Android 8.0 ou plus. Android peut demander d’autoriser l’installation d’applications depuis votre navigateur.
 
+Instants ne se connecte pas à Internet et ne signale donc pas les nouvelles versions. Pour être prévenu, installez [Obtainium](https://github.com/ImranR98/Obtainium), puis ajoutez-y l’adresse `https://github.com/jswale/counter-android` : il surveille les versions publiées et propose leur installation. Les mises à jour conservent vos compteurs.
+
 ## Captures d’écran
 
 <p align="center">
