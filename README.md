@@ -1,4 +1,15 @@
+<img src="design/logo-instants-v1.png" alt="Icône d’Instants" width="128">
+
 # Instants — compteurs Android
+
+**Français** · [English](README.en.md)
+
+[![Version](https://img.shields.io/github/v/release/jswale/counter-android?label=version)](https://github.com/jswale/counter-android/releases/latest)
+[![Téléchargements](https://img.shields.io/github/downloads/jswale/counter-android/total?label=t%C3%A9l%C3%A9chargements)](https://github.com/jswale/counter-android/releases)
+[![Dernier commit](https://img.shields.io/github/last-commit/jswale/counter-android?label=dernier%20commit)](https://github.com/jswale/counter-android/commits/main)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Java 17](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
+[![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 Application Android native en français, sans compte et sans connexion réseau. Compatible Android 8.0 (API 26) et plus.
 
@@ -12,6 +23,19 @@ Le thème de l’application suit automatiquement le réglage clair/sombre du t�
 - Accueil compact : titre et bouton « + », puis les cartes avec le nom et « ↗ Depuis » ou « ↘ À venir » directement avant la durée. Aucun slogan, date ni texte d’aide ; toucher la carte ouvre la fiche.
 - Widgets à partir de 1 × 1, redimensionnables dans les deux directions, plusieurs widgets possibles pour un même compteur. La taille réelle dépend de la grille du lanceur.
 - Toucher un widget ouvre directement la fiche du compteur associé.
+
+## Télécharger
+
+**[Télécharger l’APK (dernière version)](https://github.com/jswale/counter-android/releases/latest/download/Instants.apk)** — Android 8.0 ou plus. Android peut demander d’autoriser l’installation d’applications depuis votre navigateur.
+
+## Captures d’écran
+
+<p align="center">
+  <img src="docs/captures/liste-clair.png" alt="Liste des compteurs, thème clair" width="24%">
+  <img src="docs/captures/liste-sombre.png" alt="Liste des compteurs, thème sombre" width="24%">
+  <img src="docs/captures/fiche.png" alt="Fiche d’un compte à rebours" width="24%">
+  <img src="docs/captures/widgets.png" alt="Widgets sur l’écran d’accueil" width="24%">
+</p>
 
 ## Utilisation
 
@@ -45,3 +69,7 @@ adb shell am instrument -w fr.instants.app.test/fr.instants.app.CounterChecks
 ```
 
 Références techniques : [widgets Android](https://developer.android.com/develop/ui/views/appwidgets/advanced), [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews), [alarmes et permissions](https://developer.android.com/develop/background-work/services/alarms).
+
+## Licence
+
+Distribué sous licence [MIT](LICENSE).
