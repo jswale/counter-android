@@ -34,6 +34,7 @@ public class CounterChecks extends Instrumentation {
             Counter loaded=Counter.find(c,up.id);check(loaded.name.equals(up.name)&&loaded.color==up.color&&loaded.reference==up.reference,"persistence emoji color date");
             long deadline=down.reference;down.reset();check(down.reference==deadline,"countdown deadline cannot reset");
             Counter resetChrono=new Counter();resetChrono.reference=0;resetChrono.reset();check(Math.abs(resetChrono.reference-System.currentTimeMillis())<1000,"chronometer reset");
+            historyChecks(c);
             Counter.put(c,down);check(Counter.all(c).size()==2,"update no duplicate");
             MainActivity activity=(MainActivity)startActivitySync(new Intent(c,MainActivity.class).putExtra("counter",up.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();runOnMainSync(()->{check(activity.selected.equals(up.id),"widget detail routing");check(findText(activity.page,up.name),"detail title");check(findText(activity.page,"↺  Réinitialiser"),"chrono reset visible");activity.selected=down.id;activity.render();check(!findText(activity.page,"↺  Réinitialiser"),"countdown reset absent");activity.back();check(activity.selected==null,"back to list");check(findText(activity.page,down.name),"both counters listed");check(!findText(activity.page,activity.date(down.reference)+"   ·   Voir le détail →"),"list without date or detail label");});
@@ -47,6 +48,19 @@ public class CounterChecks extends Instrumentation {
                 }
                 activity.setStyle(0);
             });
+            Counter past=Counter.find(c,up.id);past.history.add(new long[]{0,3600000});past.history.add(new long[]{3600000,10800000});Counter.put(c,past);
+            runOnMainSync(()->{
+                for(int style=0;style<MainActivity.STYLES.length;style++){
+                    activity.setStyle(style);activity.selected=up.id;activity.render();check(findText(activity.page,"Historique · moyenne 1 h 30 min 0 s  ›"),MainActivity.STYLES[style]+" average");
+                    activity.selected=down.id;activity.render();check(!findText(activity.page,"Historique  ›"),MainActivity.STYLES[style]+" countdown without history");activity.back();
+                }
+                activity.setStyle(0);View runs=activity.history(past);
+                check(findText(runs,"MOYENNE SUR 2 DURÉES")&&findText(runs,"1 h 0 min 0 s")&&findText(runs,"2 h 0 min 0 s"),"history list");
+                activity.editor(past);
+            });
+            waitForIdleSync();getUiAutomation().getRootInActiveWindow().findAccessibilityNodeInfosByText("Enregistrer").get(0).performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);waitForIdleSync();
+            check(Counter.find(c,up.id).history.size()==2,"editing keeps history");
+            runOnMainSync(()->activity.back());
             waitForIdleSync();SystemClock.sleep(1000);
             android.graphics.Bitmap screenshot=getUiAutomation().takeScreenshot();
             if(screenshot!=null){try(java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(c.getExternalFilesDir(null),"preview.png"))){screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}screenshot.recycle();}
@@ -75,6 +89,18 @@ public class CounterChecks extends Instrumentation {
         finally{c.getSharedPreferences("instants",0).edit().putString("counters",backup).commit();settings.edit().putInt("style",styleBackup).commit();CounterWidget.refresh(c);}
     }
     boolean findText(View v,String s){if(v instanceof TextView&&s.contentEquals(((TextView)v).getText()))return true;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(findText(g.getChildAt(i),s))return true;}return false;}
+    void historyChecks(Context c){
+        ArrayList<Counter> before=Counter.all(c);long now=System.currentTimeMillis();
+        Counter t=new Counter();check(t.average()==0,"empty average");
+        t.reference=now-100000;t.reset();check(t.history.size()==1&&t.history.get(0)[0]==now-100000&&t.history.get(0)[1]==t.reference,"reset records the run");
+        t.reference=System.currentTimeMillis()-300000;t.reset();check(t.average()==200,"average of finished runs");
+        t.reference=System.currentTimeMillis()+60000;t.reset();check(t.history.size()==2,"planned start not recorded");
+        Counter.put(c,t);Counter loaded=Counter.find(c,t.id);check(loaded.history.size()==2&&loaded.history.get(1)[1]==t.history.get(1)[1],"history saved");
+        t.countdown=true;t.reset();check(t.history.size()==2,"countdown not recorded");
+        c.getSharedPreferences("instants",0).edit().putString("counters","[{\"id\":\"old\",\"countdown\":false,\"reference\":1}]").commit();
+        check(Counter.find(c,"old").history.isEmpty(),"counters saved before history still load");
+        Counter.save(c,before);
+    }
     void widgetChecks(Context c){
         long[] seconds={0,59,60,3599,3600,86399,86400,172800};
         long[] expected={0,59,1,59,1,23,1,2};

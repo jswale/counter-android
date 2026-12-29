@@ -89,14 +89,35 @@ public class MainActivity extends Activity {
         TextView status=text("",14,MUTED);hero.addView(status);
         Runnable tick=()->{long now=System.currentTimeMillis();value.setText(t.value(now));status.setText(status(t,now));};ticks.add(tick);tick.run();
         gap(page,22);page.addView(text(t.countdown?"DATE D’ÉCHÉANCE":"DATE DE RÉFÉRENCE",11,MUTED));page.addView(text(date(t.reference),19,INK));
-        gap(page,18);
+        historyLink(t,INK);gap(page,18);
         page.addView(button("Modifier le compteur",t.color,()->editor(t)));
         if(!t.countdown)page.addView(button("↺  Réinitialiser",0xffdce5dc,()->confirmReset(t)));
         page.addView(button("Ajouter un widget",0xffdce5dc,()->pin(t)));
         gap(page,20);page.addView(button("Supprimer ce compteur",getColor(R.color.danger_button),()->confirmDelete(t)));
     }
-    void confirmReset(Counter t){new AlertDialog.Builder(this).setTitle("Réinitialiser le chronomètre ?").setMessage("La date de référence sera remplacée par maintenant.").setNegativeButton("Annuler",null).setPositiveButton("Réinitialiser",(d,w)->{t.reset();Counter.put(this,t);render();}).show();}
-    void confirmDelete(Counter t){new AlertDialog.Builder(this).setTitle("Supprimer ce compteur ?").setMessage("Les widgets associés indiqueront que le compteur a été supprimé.").setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{ArrayList<Counter> a=Counter.all(this);a.removeIf(x->x.id.equals(t.id));Counter.save(this,a);selected=null;render();}).show();}
+    void confirmReset(Counter t){new AlertDialog.Builder(this).setTitle("Réinitialiser le chronomètre ?").setMessage("La date de référence sera remplacée par maintenant. La durée écoulée sera ajoutée à l’historique.").setNegativeButton("Annuler",null).setPositiveButton("Réinitialiser",(d,w)->{t.reset();Counter.put(this,t);render();}).show();}
+    void confirmDelete(Counter t){new AlertDialog.Builder(this).setTitle("Supprimer ce compteur ?").setMessage("Les widgets associés indiqueront que le compteur a été supprimé."+(t.history.isEmpty()?"":" Son historique sera aussi effacé.")).setNegativeButton("Annuler",null).setPositiveButton("Supprimer",(d,w)->{ArrayList<Counter> a=Counter.all(this);a.removeIf(x->x.id.equals(t.id));Counter.save(this,a);selected=null;render();}).show();}
+    void historyLink(Counter t,int color){
+        if(t.countdown)return;
+        TextView link=text(t.history.isEmpty()?"Historique  ›":"Historique · moyenne "+Counter.format(t.average())+"  ›",15,color);
+        link.setTypeface(null,Typeface.BOLD);link.setMinHeight(dp(48));link.setGravity(Gravity.CENTER_VERTICAL);link.setOnClickListener(v->showHistory(t));page.addView(link);
+    }
+    void showHistory(Counter t){new AlertDialog.Builder(this).setTitle("Historique").setView(history(t)).setPositiveButton("Fermer",null).show();}
+    View history(Counter t){
+        LinearLayout list=column();list.setPadding(dp(24),dp(12),dp(24),dp(12));
+        int count=t.history.size();
+        if(count==0)list.addView(text("Aucune durée enregistrée. Chaque réinitialisation ajoutera ici la durée écoulée.",15,MUTED));
+        else{
+            list.addView(text(count==1?"MOYENNE SUR 1 DURÉE":"MOYENNE SUR "+count+" DURÉES",12,MUTED));
+            TextView average=text(Counter.format(t.average()),26,t.color);average.setTypeface(null,Typeface.BOLD);list.addView(average);gap(list,8);
+        }
+        for(int i=count-1;i>=0;i--){
+            long[] run=t.history.get(i);list.addView(line(),new LinearLayout.LayoutParams(-1,dp(1)));
+            TextView length=text(Counter.format((run[1]-run[0])/1000),17,INK),dates=text("Du "+date(run[0])+"\nau "+date(run[1]),13,MUTED);
+            length.setPadding(0,dp(10),0,0);dates.setPadding(0,dp(2),0,dp(10));list.addView(length);list.addView(dates);
+        }
+        ScrollView scroll=new ScrollView(this);scroll.addView(list);return scroll;
+    }
     String status(Counter t,long now){return t.countdown?(now>=t.reference?"Échéance atteinte":"avant le prochain instant"):(now<t.reference?"Départ prévu le "+date(t.reference):"de temps écoulé");}
     int style(){return getSharedPreferences("settings",0).getInt("style",CLASSIC);}
     void setStyle(int style){getSharedPreferences("settings",0).edit().putInt("style",style).apply();render();}
@@ -174,6 +195,7 @@ public class MainActivity extends Activity {
         }else page.addView(words);
         Context fr=french();Runnable tick=()->{long now=System.currentTimeMillis(),s=t.seconds(now);value.setText(amount(fr,s,mosaic?160:ringed?80:120,"\n"));rest.setText(rest(s));rest.setVisibility(rest(s).isEmpty()?View.GONE:View.VISIBLE);status.setText(status(t,now));if(ringed)ring.set(RingView.progress(t,now));};ticks.add(tick);tick.run();
         gap(page,24);page.addView(new Space(this),new LinearLayout.LayoutParams(1,0,1));
+        historyLink(t,ink);
         LinearLayout actions=new LinearLayout(this);page.addView(actions);
         action(actions,"Modifier",ink,()->editor(t));
         if(!t.countdown)action(actions,"↺  Réinitialiser",ink,()->confirmReset(t));
@@ -195,7 +217,7 @@ public class MainActivity extends Activity {
         }else new AlertDialog.Builder(this).setTitle("Ajouter un widget").setMessage("Faites un appui long sur votre écran d’accueil, choisissez Widgets, puis Instants et sélectionnez ce compteur.").setPositiveButton("Compris",null).show();
     }
     void editor(Counter original){
-        Counter t=new Counter();if(original!=null){t.id=original.id;t.name=original.name;t.countdown=original.countdown;t.reference=original.reference;t.duration=original.duration;t.color=original.color;}
+        Counter t=new Counter();if(original!=null){t.id=original.id;t.name=original.name;t.countdown=original.countdown;t.reference=original.reference;t.duration=original.duration;t.color=original.color;t.history=original.history;}
         LinearLayout form=column();form.setPadding(dp(20),dp(12),dp(20),dp(12));
         EditText name=new EditText(this);name.setSingleLine(true);name.setHint("Nom optionnel · emojis bienvenus ✨");name.setText(t.name);form.addView(name);
         RadioGroup types=new RadioGroup(this);RadioButton up=new RadioButton(this);up.setText("↗  Chronomètre");up.setId(View.generateViewId());RadioButton down=new RadioButton(this);down.setText("↘  Compte à rebours");down.setId(View.generateViewId());types.addView(up);types.addView(down);types.check(t.countdown?down.getId():up.getId());form.addView(types);
