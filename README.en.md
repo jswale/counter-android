@@ -20,6 +20,7 @@ The app theme automatically follows the phone's light/dark setting, including in
 - Detail screen: edit the name, type, color and date/time; reset with confirmation; delete with confirmation.
 - Reset for stopwatches only: restarts from now. Countdowns keep their due date, which can be changed from the detail screen.
 - Compact home screen: title and “+” button, then cards with the name and “↗ Depuis” (since) or “↘ À venir” (upcoming) right before the duration. No slogan, date or help text; tapping a card opens its detail screen.
+- Four display styles (icon next to “+”): Classic, Mosaic, Rings and Typographic. A countdown ring fills up to the deadline; a stopwatch ring follows the current 24 hours.
 - Widgets from 1 × 1, resizable in both directions, with several widgets possible for the same counter. The actual size depends on the launcher's grid.
 - Tapping a widget opens the detail screen of its counter directly.
 

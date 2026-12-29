@@ -1,5 +1,7 @@
 <!-- The quantity is displayed in its own TextView above the unit. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
+    <string name="widget_preview_name">Vacances ✈️</string>
+    <string name="widget_preview_unit">jours</string>
     <string name="widget_open">Ouvrir</string>
     <string name="widget_missing">Indisponible</string>
     <string name="unit_seconds">sec</string>

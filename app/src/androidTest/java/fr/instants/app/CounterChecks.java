@@ -15,10 +15,12 @@ public class CounterChecks extends Instrumentation {
     @Override public void onCreate(Bundle args){super.onCreate(args);start();}
     @Override public void onStart(){
         Bundle report=new Bundle();Context c=getTargetContext();
+        SharedPreferences settings=c.getSharedPreferences("settings",0);int styleBackup=settings.getInt("style",0);settings.edit().putInt("style",0).commit();
         String backup=c.getSharedPreferences("instants",0).getString("counters","[]");
         try{
             widgetChecks(c);
             themeChecks(c);
+            styleChecks(c);
             check(Counter.format(0).equals("0 s"),"zero");check(Counter.format(59).equals("59 s"),"seconds");
             check(Counter.format(60).equals("1 min 0 s"),"minutes boundary");
             check(Counter.format(3600).equals("1 h 0 min 0 s"),"hours boundary");
@@ -35,6 +37,16 @@ public class CounterChecks extends Instrumentation {
             Counter.put(c,down);check(Counter.all(c).size()==2,"update no duplicate");
             MainActivity activity=(MainActivity)startActivitySync(new Intent(c,MainActivity.class).putExtra("counter",up.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             waitForIdleSync();runOnMainSync(()->{check(activity.selected.equals(up.id),"widget detail routing");check(findText(activity.page,up.name),"detail title");check(findText(activity.page,"↺  Réinitialiser"),"chrono reset visible");activity.selected=down.id;activity.render();check(!findText(activity.page,"↺  Réinitialiser"),"countdown reset absent");activity.back();check(activity.selected==null,"back to list");check(findText(activity.page,down.name),"both counters listed");check(!findText(activity.page,activity.date(down.reference)+"   ·   Voir le détail →"),"list without date or detail label");});
+            runOnMainSync(()->{
+                for(int style=0;style<MainActivity.STYLES.length;style++){
+                    String name=MainActivity.STYLES[style];activity.setStyle(style);
+                    check(activity.style()==style,name+" saved");check(findText(activity.page,up.name)&&findText(activity.page,down.name),name+" list");
+                    activity.selected=up.id;activity.render();check(findText(activity.page,"↺  Réinitialiser")&&findText(activity.page,"Ajouter un widget"),name+" chronometer detail");
+                    activity.selected=down.id;activity.render();check(findText(activity.page,down.name)&&!findText(activity.page,"↺  Réinitialiser"),name+" countdown detail");
+                    activity.back();
+                }
+                activity.setStyle(0);
+            });
             waitForIdleSync();SystemClock.sleep(1000);
             android.graphics.Bitmap screenshot=getUiAutomation().takeScreenshot();
             if(screenshot!=null){try(java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(c.getExternalFilesDir(null),"preview.png"))){screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}screenshot.recycle();}
@@ -60,7 +72,7 @@ public class CounterChecks extends Instrumentation {
             list.remove(0);Counter.save(c,list);check(Counter.find(c,up.id)==null,"delete");
             report.putString("stream","OK — "+checks+" checks passed\n");finish(Activity.RESULT_OK,report);
         }catch(Throwable e){report.putString("stream","FAILED: "+e+"\n"+android.util.Log.getStackTraceString(e));finish(Activity.RESULT_CANCELED,report);}
-        finally{c.getSharedPreferences("instants",0).edit().putString("counters",backup).commit();CounterWidget.refresh(c);}
+        finally{c.getSharedPreferences("instants",0).edit().putString("counters",backup).commit();settings.edit().putInt("style",styleBackup).commit();CounterWidget.refresh(c);}
     }
     boolean findText(View v,String s){if(v instanceof TextView&&s.contentEquals(((TextView)v).getText()))return true;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(findText(g.getChildAt(i),s))return true;}return false;}
     void widgetChecks(Context c){
@@ -88,6 +100,14 @@ public class CounterChecks extends Instrumentation {
             t.name="";rendered=CounterWidget.views(en,t,9876,size,System.currentTimeMillis()).apply(c,new FrameLayout(c));
             check(rendered.findViewById(R.id.widget_name).getVisibility()==View.GONE,"empty name hidden");
         });
+    }
+    void styleChecks(Context c){
+        check(MainActivity.rest(59).isEmpty(),"no remainder under a minute");check(MainActivity.rest(90061).equals("1 h 1 min"),"remainder after days");
+        Counter t=new Counter();t.reference=1000000000L;t.countdown=true;t.duration=100000;
+        check(RingView.progress(t,t.reference-100000)==0,"ring starts empty");check(Math.abs(RingView.progress(t,t.reference-25000)-.75f)<.001,"ring share elapsed");check(RingView.progress(t,t.reference+1)==1,"ring full at deadline");
+        t.countdown=false;check(RingView.progress(t,t.reference+86400000L+43200000L)==.5f,"chronometer ring follows the day");
+        AppWidgetProviderInfo info=null;for(AppWidgetProviderInfo i:AppWidgetManager.getInstance(c).getInstalledProviders())if(i.provider.getPackageName().equals(c.getPackageName()))info=i;
+        check(info!=null&&info.previewImage!=0,"widget list preview image");if(Build.VERSION.SDK_INT>=31)check(info.previewLayout!=0,"widget list preview layout");
     }
     void themeChecks(Context c){
         android.content.res.Configuration config=new android.content.res.Configuration(c.getResources().getConfiguration());

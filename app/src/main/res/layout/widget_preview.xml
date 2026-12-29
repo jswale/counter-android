@@ -1,0 +1,6 @@
+<!-- Static sample for the launcher's widget list (Android 12+); same look as widget.xml. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="6dp" android:background="@drawable/widget_bg" android:backgroundTint="#86D9FF">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/widget_preview_name" android:textColor="#000000" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/widget_preview_number" android:textColor="#000000" android:textSize="28sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/widget_preview_unit" android:textColor="#000000" android:textSize="11sp" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>

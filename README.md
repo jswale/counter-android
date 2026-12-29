@@ -20,6 +20,7 @@ Le thème de l’application suit automatiquement le réglage clair/sombre du t�
 - Fiche : édition du nom, du type, de la couleur et de la date/heure ; reset avec confirmation ; suppression avec confirmation.
 - Reset uniquement sur les chronomètres : départ à maintenant. Les comptes à rebours conservent leur échéance, modifiable depuis la fiche.
 - Accueil compact : titre et bouton « + », puis les cartes avec le nom et « ↗ Depuis » ou « ↘ À venir » directement avant la durée. Aucun slogan, date ni texte d’aide ; toucher la carte ouvre la fiche.
+- Quatre affichages au choix (icône à côté du « + ») : Classique, Mosaïque, Anneaux et Typographique. L’anneau d’un compte à rebours se remplit jusqu’à l’échéance ; celui d’un chronomètre suit la journée en cours (24 h).
 - Widgets à partir de 1 × 1, redimensionnables dans les deux directions, plusieurs widgets possibles pour un même compteur. La taille réelle dépend de la grille du lanceur.
 - Toucher un widget ouvre directement la fiche du compteur associé.
 

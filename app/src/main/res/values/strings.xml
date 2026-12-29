@@ -1,4 +1,7 @@
 <resources>
+    <string name="widget_preview_name">Holiday ✈️</string>
+    <string name="widget_preview_number" translatable="false">23</string>
+    <string name="widget_preview_unit">days</string>
     <string name="widget_open">Open app</string>
     <string name="widget_missing">Unavailable</string>
     <string name="unit_seconds">sec</string>
