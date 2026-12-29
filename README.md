@@ -33,9 +33,13 @@ Instants ne se connecte pas à Internet et ne signale donc pas les nouvelles ver
 ## Captures d’écran
 
 <p align="center">
-  <img src="docs/captures/liste-clair.png" alt="Liste des compteurs, thème clair" width="24%">
-  <img src="docs/captures/liste-sombre.png" alt="Liste des compteurs, thème sombre" width="24%">
-  <img src="docs/captures/fiche.png" alt="Fiche d’un compte à rebours" width="24%">
+  <img src="docs/captures/classique.png" alt="Affichage Classique, thème clair" width="24%">
+  <img src="docs/captures/mosaique.png" alt="Affichage Mosaïque, thème clair" width="24%">
+  <img src="docs/captures/anneaux.png" alt="Affichage Anneaux, thème sombre" width="24%">
+  <img src="docs/captures/typographique.png" alt="Affichage Typographique, thème sombre" width="24%">
+  <img src="docs/captures/fiche.png" alt="Fiche d’un compte à rebours, affichage Anneaux" width="24%">
+  <img src="docs/captures/fiche-mosaique.png" alt="Fiche d’un chronomètre, affichage Mosaïque" width="24%">
+  <img src="docs/captures/apercu.png" alt="Aperçu du widget avant son ajout" width="24%">
   <img src="docs/captures/widgets.png" alt="Widgets sur l’écran d’accueil" width="24%">
 </p>
 

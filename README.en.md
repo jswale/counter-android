@@ -33,9 +33,13 @@ Instants does not connect to the internet, so it cannot tell you about new versi
 ## Screenshots
 
 <p align="center">
-  <img src="docs/captures/liste-clair.png" alt="Counter list, light theme" width="24%">
-  <img src="docs/captures/liste-sombre.png" alt="Counter list, dark theme" width="24%">
-  <img src="docs/captures/fiche.png" alt="Countdown detail screen" width="24%">
+  <img src="docs/captures/classique.png" alt="Classic display, light theme" width="24%">
+  <img src="docs/captures/mosaique.png" alt="Mosaic display, light theme" width="24%">
+  <img src="docs/captures/anneaux.png" alt="Rings display, dark theme" width="24%">
+  <img src="docs/captures/typographique.png" alt="Typographic display, dark theme" width="24%">
+  <img src="docs/captures/fiche.png" alt="Countdown detail screen, Rings display" width="24%">
+  <img src="docs/captures/fiche-mosaique.png" alt="Stopwatch detail screen, Mosaic display" width="24%">
+  <img src="docs/captures/apercu.png" alt="Widget preview before adding it" width="24%">
   <img src="docs/captures/widgets.png" alt="Widgets on the home screen" width="24%">
 </p>
 
