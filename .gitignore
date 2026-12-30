@@ -30,3 +30,6 @@ signing.properties
 *.hprof
 .DS_Store
 Thumbs.db
+
+# Release notes read by scripts/publier.ps1
+/notes.md

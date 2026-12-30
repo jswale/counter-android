@@ -58,15 +58,14 @@ public class CounterChecks extends Instrumentation {
                 check(findText(runs,"MOYENNE SUR 2 DURÉES")&&findText(runs,"1 h 0 min 0 s")&&findText(runs,"2 h 0 min 0 s"),"history list");
                 activity.editor(past);
             });
-            waitForIdleSync();getUiAutomation().getRootInActiveWindow().findAccessibilityNodeInfosByText("Enregistrer").get(0).performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);waitForIdleSync();
+            waitForIdleSync();click("Enregistrer");waitForIdleSync();
             check(Counter.find(c,up.id).history.size()==2,"editing keeps history");
             runOnMainSync(()->activity.back());
             waitForIdleSync();SystemClock.sleep(1000);
             android.graphics.Bitmap screenshot=getUiAutomation().takeScreenshot();
             if(screenshot!=null){try(java.io.FileOutputStream out=new java.io.FileOutputStream(new java.io.File(c.getExternalFilesDir(null),"preview.png"))){screenshot.compress(android.graphics.Bitmap.CompressFormat.PNG,100,out);}screenshot.recycle();}
             runOnMainSync(()->activity.editor(null));waitForIdleSync();
-            java.util.List<android.view.accessibility.AccessibilityNodeInfo> buttons=getUiAutomation().getRootInActiveWindow().findAccessibilityNodeInfosByText("Enregistrer");
-            check(!buttons.isEmpty(),"create dialog save button");buttons.get(0).performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);waitForIdleSync();
+            click("Enregistrer");waitForIdleSync();
             check(Counter.all(c).size()==3,"create through UI with optional name");
             runOnMainSync(()->{check(activity.selected!=null,"created detail opened");activity.back();});
             // Render the actual RemoteViews through an AppWidgetHost, exercising 1x1 and resize.
@@ -87,6 +86,15 @@ public class CounterChecks extends Instrumentation {
             report.putString("stream","OK — "+checks+" checks passed\n");finish(Activity.RESULT_OK,report);
         }catch(Throwable e){report.putString("stream","FAILED: "+e+"\n"+android.util.Log.getStackTraceString(e));finish(Activity.RESULT_CANCELED,report);}
         finally{c.getSharedPreferences("instants",0).edit().putString("counters",backup).commit();settings.edit().putInt("style",styleBackup).commit();CounterWidget.refresh(c);}
+    }
+    /** A slow device may show the dialog well after the app is idle. */
+    void click(String label){
+        for(int i=0;i<50;i++){
+            android.view.accessibility.AccessibilityNodeInfo root=getUiAutomation().getRootInActiveWindow();
+            if(root!=null)for(android.view.accessibility.AccessibilityNodeInfo node:root.findAccessibilityNodeInfosByText(label))if(node.isClickable()){check(node.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK),label+" clicked");return;}
+            SystemClock.sleep(200);
+        }
+        throw new AssertionError(label+" button not shown");
     }
     boolean findText(View v,String s){if(v instanceof TextView&&s.contentEquals(((TextView)v).getText()))return true;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)if(findText(g.getChildAt(i),s))return true;}return false;}
     void historyChecks(Context c){

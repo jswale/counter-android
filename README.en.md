@@ -91,6 +91,24 @@ adb shell am instrument -w fr.instants.app.test/fr.instants.app.CounterChecks
 
 Technical references: [Android widgets](https://developer.android.com/develop/ui/views/appwidgets/advanced), [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews), [alarms and permissions](https://developer.android.com/develop/background-work/services/alarms).
 
+## Scripts
+
+The `scripts` folder automates these steps on Windows (messages are in French). Run them from the project root; `Get-Help .\scripts\publier.ps1 -Full` shows the help of each one.
+
+| Script | When to run it | What it does |
+| --- | --- | --- |
+| `verifier.ps1` | After each code change, before committing | Builds, runs lint and all the tests on an emulator |
+| `compiler.ps1` | To get an APK to install yourself, without publishing | Produces the signed `app/build/Instants.apk` and checks its signature |
+| `tester-mise-a-jour.ps1` | After `compiler.ps1`, when the way counters are saved has changed | Installs the APK over the latest published version and checks that a counter is kept |
+| `captures.ps1` | When the look has changed, before publishing | Retakes the eight screenshots in `docs/captures` with demo counters |
+| `publier.ps1 1.5` | When everything is committed and ready to go out | Bumps the version, runs the first three scripts, asks for confirmation, then commits, pushes and publishes on GitHub |
+
+`commun.ps1` holds the shared functions and is not run on its own.
+
+To publish: commit your changes, write the release notes in `notes.md` at the root (ignored by Git), then run `.\scripts\publier.ps1 1.5`. Nothing is sent until you answer “oui”.
+
+You need `JAVA_HOME` (Java 17 or 21), the Android SDK, a virtual device and, for signed builds and publishing, `keystore.properties` and [GitHub CLI](https://cli.github.com) signed in. The emulator runs without a window and read-only: your virtual device is not modified. `captures.ps1` needs an image with the Pixel launcher (Google APIs or Google Play).
+
 ## License
 
 Distributed under the [MIT](LICENSE) license.

@@ -91,6 +91,24 @@ adb shell am instrument -w fr.instants.app.test/fr.instants.app.CounterChecks
 
 Références techniques : [widgets Android](https://developer.android.com/develop/ui/views/appwidgets/advanced), [RemoteViews](https://developer.android.com/reference/android/widget/RemoteViews), [alarmes et permissions](https://developer.android.com/develop/background-work/services/alarms).
 
+## Scripts
+
+Le dossier `scripts` automatise ces étapes sous Windows. Lancez-les depuis la racine du projet ; `Get-Help .\scripts\publier.ps1 -Full` affiche l’aide de chacun.
+
+| Script | Quand le lancer | Ce qu’il fait |
+| --- | --- | --- |
+| `verifier.ps1` | Après chaque modification du code, avant de commiter | Compile, lance lint et tous les tests sur émulateur |
+| `compiler.ps1` | Pour obtenir un APK à installer soi-même, sans publier | Produit `app/build/Instants.apk`, signé, et contrôle sa signature |
+| `tester-mise-a-jour.ps1` | Après `compiler.ps1`, si l’enregistrement des compteurs a changé | Installe l’APK par-dessus la dernière version publiée et vérifie qu’un compteur est conservé |
+| `captures.ps1` | Quand l’apparence a changé, avant de publier | Refait les huit captures de `docs/captures` avec des compteurs de démonstration |
+| `publier.ps1 1.5` | Quand tout est commité et prêt à être diffusé | Change le numéro de version, lance les trois premiers scripts, demande confirmation, puis commite, pousse et publie sur GitHub |
+
+`commun.ps1` contient les fonctions partagées et ne se lance pas seul.
+
+Pour publier : commitez vos changements, écrivez les nouveautés dans `notes.md` à la racine (ignoré par Git), puis lancez `.\scripts\publier.ps1 1.5`. Rien n’est envoyé avant votre « oui ».
+
+Il faut `JAVA_HOME` (Java 17 ou 21), le SDK Android, un appareil virtuel et, pour les versions signées et la publication, `keystore.properties` et [GitHub CLI](https://cli.github.com) connecté. L’émulateur s’ouvre sans fenêtre et en lecture seule : votre appareil virtuel n’est pas modifié. `captures.ps1` demande une image avec le lanceur Pixel (Google APIs ou Google Play).
+
 ## Licence
 
 Distribué sous licence [MIT](LICENSE).
